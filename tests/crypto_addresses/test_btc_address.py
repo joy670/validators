@@ -19,10 +19,12 @@ from validators import ValidationError, btc_address
         "bc1qc7slrfxkknqcq2jevvvkdgvrt8080852dfjewde450xdlk4ugp7szw5tk9",
         # Bech32/segwit testnet (tb prefix)
         "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx",
-        "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3",
+        "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7",
         # Bech32 is also valid all-uppercase (BIP-173)
         "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
         "TB1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KXPJZSX",
+        # Taproot (witness v1, bech32m, BIP-350)
+        "bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297",
     ],
 )
 def test_returns_true_on_valid_btc_address(value: str):
@@ -41,6 +43,11 @@ def test_returns_true_on_valid_btc_address(value: str):
         "3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLz",
         # mixed-case bech32 is invalid (BIP-173)
         "bc1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+        # incorrect bech32 checksum (last character altered)
+        "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5",
+        "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T5",
+        # mainnet checksum under a testnet prefix
+        "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3",
     ],
 )
 def test_returns_failed_validation_on_invalid_btc_address(value: str):
